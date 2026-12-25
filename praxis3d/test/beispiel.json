@@ -1,0 +1,21 @@
+{
+ "gast": {
+  "anna":   { "shirt": "#7a6cf6", "pants": "#3b3560", "hair": "#e9e6f0", "style": "bun", "glasses": 1, "skin": "#f4d0ba", "fem": 1 },
+  "bodo":   { "shirt": "#f2a03d", "pants": "#3f5f9e", "hair": "#6b4a2c", "style": "bald", "belly": 0.9, "stache": "#6b4a2c", "skin": "#eeb497" },
+  "clara":  { "shirt": "#ff6f91", "pants": "#33384f", "hair": "#c2502c", "style": "twintails", "skin": "#f6d3bf", "fem": 1 },
+  "david":  { "shirt": "#2f9e8f", "pants": "#2c3040", "hair": "#19140f", "style": "dreads", "skin": "#8d5a38", "tee": 1 },
+  "elif":   { "shirt": "#ffcb47", "pants": "#4a4f86", "hair": "#241712", "style": "long", "skin": "#d9a273", "fem": 1 },
+  "fritz":  { "shirt": "#7d9163", "pants": "#494949", "hair": "#d3d3d3", "style": "short", "beard": "#e8e8e8", "skin": "#f1c6a2" },
+  "greta":  { "shirt": "#58b4e8", "pants": "#6b4bd8", "hair": "#efd06a", "style": "braid", "skin": "#f8dccb", "fem": 1 },
+  "hannes": { "shirt": "#ef5f4c", "pants": "#f4f4f4", "hair": "#3c230e", "style": "spiky", "skin": "#efc49c" },
+  "ida":    { "shirt": "#9ad36a", "pants": "#3a3f5c", "hair": "#5b3417", "style": "afro", "skin": "#a56c45", "fem": 1, "tee": 1 },
+  "juri":   { "shirt": "#3c4763", "pants": "#23273a", "hair": "#7a3df0", "style": "irokese", "skin": "#f0c8a6", "tee": 1 }
+ },
+ "team": {
+  "nora":  { "shirt": "#ff8cc2", "pants": "#564878", "hair": "#6d3c1c", "style": "bob", "skin": "#f4d1bc", "fem": 1 },
+  "timo":  { "shirt": "#2a86dc", "pants": "#2b2f3c", "hair": "#dfae52", "style": "undercut", "skin": "#efc6a0", "tee": 1 },
+  "lotte": { "shirt": "#2bb5a8", "pants": "#2b2f3c", "hair": "#b8472a", "style": "pony", "skin": "#f6d6c4", "fem": 1 },
+  "samir": { "shirt": "#5b4ad0", "pants": "#30343f", "hair": "#1c1410", "style": "curls", "beard": "#1c1410", "skin": "#c98f62" },
+  "pelle": { "shirt": "#ff9a4d", "pants": "#3a4a6e", "hair": "#e8c65a", "style": "wellen", "skin": "#f7d9c6", "slim": 1 }
+ }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "physiomatch-praxis-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "3D-Praxis für PhysioMatch: Quellen, Modelle und Werkzeuge",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "ansehen": "node tools/testserver.mjs 8797",
+    "bauen": "node tools/bau.mjs",
+    "packen": "node tools/pack.mjs"
+  },
+  "dependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "esbuild": "0.28.2",
+    "meshoptimizer": "1.3.0",
+    "playcanvas": "2.25.0",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "puppeteer": "25.3.0"
+  }
+}

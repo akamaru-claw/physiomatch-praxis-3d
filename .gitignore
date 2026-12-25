@@ -1,0 +1,8 @@
+node_modules/
+build/
+shots/
+__pycache__/
+*.br
+*.vor-3d
+.env*
+praxis3d/test/looks.json

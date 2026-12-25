@@ -1,0 +1,234 @@
+[
+ {
+  "gruppe": "praxis",
+  "datei": "app.js",
+  "was": "3D-Bild oder leer (pxBild), Shop und Truhen nutzen es",
+  "zeile": 702,
+  "alt": "); /*PXFULL*/\nconst pxIcon = id => { if (id === 'kratzbaum",
+  "neu": "); /*PXFULL*/\nconst pxBild = (n, k) => window.PX3 && PX3.bild ? PX3.bild(n, k) : ''; /*PX3*/ // 3D-Bild oder leer\nconst pxIcon = id => { { const b = pxBild('i-' + id); if (b) return b; } if (id === 'kratzbaum"
+ },
+ {
+  "gruppe": "praxis",
+  "datei": "app.js",
+  "was": "Beim Öffnen der Praxis die 3D-Welt laden, gezeichnete Modelle nur ohne 3D vorbereiten",
+  "zeile": 706,
+  "alt": "pxLaden(still) { if (window.PXM && !PXM.vor) { PXM.vor = ",
+  "neu": "pxLaden(still) { if (window.PX3) PX3.lade(); if (window.PXM && !PXM.vor && !pxDrei()) { PXM.vor = "
+ },
+ {
+  "gruppe": "praxis",
+  "datei": "app.js",
+  "was": "Geheilte Patienten verabschiedet die 3D-Welt",
+  "zeile": 897,
+  "alt": "pxFertig(d, wer) { const V = pxVda",
+  "neu": "pxFertig(d, wer) { if (pxDrei()) return PX3.fertig(wer); const V = pxVda"
+ },
+ {
+  "gruppe": "praxis",
+  "datei": "app.js",
+  "was": "Emotes spielt die 3D-Figur",
+  "zeile": 1022,
+  "alt": "pxEmoPlay(id) { PXE.stop(); const",
+  "neu": "pxEmoPlay(id) { if (pxDrei()) return PX3.emote(id); PXE.stop(); const"
+ },
+ {
+  "gruppe": "praxis",
+  "datei": "app.js",
+  "was": "Köpfe von Team und Gästen aus dem Fotostudio",
+  "zeile": 1140,
+  "alt": "gid, staff) => window.PXA ? `",
+  "neu": "gid, staff) => pxBild((staff ? 't-' : 'g-') + gid, 'pxface') || (window.PXA ? `"
+ },
+ {
+  "gruppe": "praxis",
+  "datei": "app.js",
+  "was": "Klammer dazu",
+  "zeile": 1140,
+  "alt": "g></svg>` : '';\nfunction pxTeamHTML",
+  "neu": "g></svg>` : '');\nfunction pxTeamHTML"
+ },
+ {
+  "gruppe": "praxis",
+  "datei": "app.js",
+  "was": "Ulla in der Einführung in 3D",
+  "zeile": 1306,
+  "alt": " (mouth, P) => `<svg viewBox",
+  "neu": " (mouth, P) => pxBild('u-winkt') || `<svg viewBox"
+ },
+ {
+  "gruppe": "praxis",
+  "datei": "app.js",
+  "was": "Einführung: das Leuchtfeld liegt auf dem 3D-Boden",
+  "zeile": 1312,
+  "alt": " rect: () => { const s = pxSvg",
+  "neu": " rect: () => { if (pxDrei()) return PX3.bodenfeld(); const s = pxSvg"
+ },
+ {
+  "gruppe": "praxis",
+  "datei": "app.js",
+  "was": "Ulla nicht wieder durch die Zeichnung ersetzen",
+  "zeile": 1351,
+  "alt": " () => { if (u) u.innerHTML ",
+  "neu": " () => { if (u && !u.querySelector('.px3b')) u.innerHTML "
+ },
+ {
+  "gruppe": "praxis",
+  "datei": "app.js",
+  "was": "Den Tagesgruß spricht Ulla selbst, wenn sie im Raum ist",
+  "zeile": 1373,
+  "alt": "=> x.remove()); const K = 1.",
+  "neu": "=> x.remove()); if (pxDrei() && PX3.ulla(txt)) return; const K = 1."
+ },
+ {
+  "gruppe": "praxis",
+  "datei": "app.js",
+  "was": "Tagesgruß sonst mit 3D-Bild",
+  "zeile": 1376,
+  "alt": "${h + 28})\">${PXA.front({ E1",
+  "neu": "${h + 28})\">${pxBild('u-winkt') ? `<image href=\"${pxBild('u-winkt').match(/src=\"([^\"]+)\"/)[1]}\" x=\"-71\" y=\"-116\" width=\"142\" height=\"118\"/>` : PXA.front({ E1"
+ },
+ {
+  "gruppe": "praxis",
+  "datei": "app.js",
+  "was": "pxDrei() und PX3APP: Daten und Aktionen für praxis3d.js",
+  "zeile": 1464,
+  "alt": "), 120); }; }\nfunction pxFull",
+  "neu": "), 120); }; }\n/*PX3*/ // 3D-Praxis (praxis3d.js): bekommt von hier Daten und Aktionen. Ohne WebGL2 oder nach einem Fehler zeichnet weiter praxis-raum.js.\nconst pxDrei = () => !!(window.PX3 && PX3.da());\nwindow.PX3APP = { get d() { return pxData; }, get raum() { return pxRoomId; }, set raum(r) { pxRoomId = r; }, get edit() { return pxEdit; }, get sel() { return pxSel; }, set sel(x) { pxSel = x; }, get blatt() { return pxSheet; }, set blatt(x) { pxSheet = x; }, neu: d => pxFull(d || pxData), cast: d => pxCast(d), faelle: d => pxFaelle(d), vis: d => pxVis(d), gname: g => PX_GNAME[g], istFall: g => pxIsF(g), stil: (d, r) => pxStil(d, r), naechster: d => pxNextRoom(d), team: d => pxDa(d), satz: c => pxSatz(c), post: (u, x) => pxPost(u, x), behandle: (t, d) => pxTreat(t, d, j => pxFull(j || pxData)), azubi: d => pxAzubiFrage(d), kontrolle: d => pxAzubiFrage(d, 1), ton: k => pxTon(k), ruhig: () => pxReduce(), hinweis: () => pxTourTipp(), meldung: (t, z) => toast(t, z), tour: () => !!pxTr };\nfunction pxFull"
+ },
+ {
+  "gruppe": "praxis",
+  "datei": "app.js",
+  "was": "Statt des gezeichneten Raums ein unsichtbarer Platzhalter gleicher Größe",
+  "zeile": 1476,
+  "alt": "height:${B.h}px\">${PXR.room({ H: ",
+  "neu": "height:${B.h}px\">${pxDrei() ? PX3.platz(B.H) : PXR.room({ H: "
+ },
+ {
+  "gruppe": "praxis",
+  "datei": "app.js",
+  "was": "Nach jedem Neuzeichnen die 3D-Fläche einhängen",
+  "zeile": 1482,
+  "alt": "refresh(); };\n  pxAnimStart(",
+  "neu": "refresh(); };\n  if (pxDrei()) PX3.zeig(root, d, { raum: RM.id, zu: shut, glanz: pxGlow }); /*PX3*/\n  pxAnimStart("
+ },
+ {
+  "gruppe": "praxis",
+  "datei": "app.js",
+  "was": "Einrichten: das Ziehen übernimmt die 3D-Welt",
+  "zeile": 1530,
+  "alt": "refresh(r.j); };\n    const pt =",
+  "neu": "refresh(r.j); };\n    if (pxDrei()) return; /*PX3*/\n    const pt ="
+ },
+ {
+  "gruppe": "praxis",
+  "datei": "app.js",
+  "was": "Eigener Kopf und Freunde als 3D-Portrait",
+  "zeile": 1666,
+  "alt": "pxMeFace = d => window.PXA ? ",
+  "neu": "pxMeFace = d => pxDrei() && window.PXA ? PX3.gesicht(PXA.charOpts(d.char)) : window.PXA ? "
+ },
+ {
+  "gruppe": "praxis",
+  "datei": "app.js",
+  "was": "Emote-Knopf auch in 3D zeigen",
+  "zeile": 3823,
+  "alt": "=== 'pxf' && !pxMeAt()) || w.querySelector",
+  "neu": "=== 'pxf' && !(pxDrei() ? pxData && !pxData.visit && !pxEdit : pxMeAt())) || w.querySelector"
+ },
+ {
+  "gruppe": "praxis",
+  "datei": "avatar.js",
+  "was": "Köpfe von Freunden als 3D-Portrait",
+  "zeile": 18,
+  "alt": "char, name) => { if (char) try",
+  "neu": "char, name) => { if (char && window.PX3 && PX3.welt) return `<span class=\"avh\">${PX3.gesicht(PXA.charOpts(char), 'pxface')}</span>`; if (char) try"
+ },
+ {
+  "gruppe": "praxis",
+  "datei": "avatar.js",
+  "was": "Umkleide vorbereiten, Figur dort anziehen statt zeichnen",
+  "zeile": 24,
+  "alt": " = $q('.avxo');\n  const paint = () => { const t = (performance",
+  "neu": " = $q('.avxo'), drei = !!(window.PX3 && PX3.da()); if (drei) { $q('.avxs').classList.add('drei'); $q('.avxs small').textContent = 'Wischen dreht deine Figur'; } /*PX3*/\n  const paint = () => { if (drei) return void PX3.umkleide($q('.avxs'), PXA.charOpts(c)); const t = (performance"
+ },
+ {
+  "gruppe": "praxis",
+  "datei": "avatar.js",
+  "was": "Auswahlbilder als 3D-Portrait",
+  "zeile": 26,
+  "alt": "{c[k] === v}\"><svg viewBox=\"",
+  "neu": "{c[k] === v}\">${drei ? PX3.gesicht(PXA.charOpts(x), '', full) : `<svg viewBox=\""
+ },
+ {
+  "gruppe": "praxis",
+  "datei": "avatar.js",
+  "was": "Klammer dazu",
+  "zeile": 26,
+  "alt": "charOpts(x))}</svg><span>${lab}</",
+  "neu": "charOpts(x))}</svg>`}<span>${lab}</"
+ },
+ {
+  "gruppe": "praxis",
+  "datei": "avatar.js",
+  "was": "Umkleide schließen",
+  "zeile": 35,
+  "alt": "close = () => { ov.remove(); ",
+  "neu": "close = () => { if (drei) PX3.umkleideZu(); ov.remove(); "
+ },
+ {
+  "gruppe": "praxis",
+  "datei": "avatar.js",
+  "was": "Drehen übernimmt der Finger",
+  "zeile": 39,
+  "alt": "contains('avxs')) { view = (view ",
+  "neu": "contains('avxs')) { if (drei) return; view = (view "
+ },
+ {
+  "gruppe": "schriften",
+  "datei": "index.html",
+  "was": "Schriften selbst ausliefern statt von Google laden",
+  "zeile": 18,
+  "alt": "title>\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Rye&family=Pacifico&family=Lilita+One&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap\" rel=\"stylesheet\">\n<style>\n/* ",
+  "neu": "title>\n<link rel=\"preload\" href=\"fonts/lilita-one-latin-13592.woff2\" as=\"font\" type=\"font/woff2\" crossorigin><link rel=\"preload\" href=\"fonts/plus-jakarta-sans-latin-d4d84.woff2\" as=\"font\" type=\"font/woff2\" crossorigin>\n<link rel=\"stylesheet\" href=\"fonts/fonts.css\">\n<style>\n/* "
+ },
+ {
+  "gruppe": "praxis",
+  "datei": "index.html",
+  "was": "praxis3d.js vor app.js laden",
+  "zeile": 3146,
+  "alt": "ablauf.js\"></script>\n<script src=\"app.js\"",
+  "neu": "ablauf.js\"></script>\n<script src=\"praxis3d.js\"></script><script src=\"app.js\""
+ },
+ {
+  "gruppe": "server",
+  "datei": "server.js",
+  "was": "Dateitypen für Modelle und Schriften",
+  "zeile": 173,
+  "alt": "manifest+json' };\nconst serveStatic",
+  "neu": "manifest+json', '.glb': 'model/gltf-binary', '.woff2': 'font/woff2', '.ttf': 'font/ttf' };\nconst serveStatic"
+ },
+ {
+  "gruppe": "server",
+  "datei": "server.js",
+  "was": "Dateien mit ?v=… ein Jahr im Browser behalten",
+  "zeile": 185,
+  "alt": "ETag: etag };\n    if (req.headers",
+  "neu": "ETag: etag };\n    if (/[\\\\/]praxis3d[\\\\/][ab][\\\\/]/.test(file) && /[?&]v=/.test(req.url)) h['Cache-Control'] = 'private, max-age=31536000, immutable'; // 3D-Dateien tragen ihre Fassung in der Adresse\n    if (req.headers"
+ },
+ {
+  "gruppe": "server",
+  "datei": "server.js",
+  "was": "Fertig gepackte .br ausliefern (tools/packen.mjs)",
+  "zeile": 186,
+  "alt": " res.end(); }\n    const rg =",
+  "neu": " res.end(); }\n    // große Textdateien liegen fertig gepackt daneben (tools/packen.mjs)\n    if (/\\.(js|css|html|json|svg)$/i.test(file) && /\\bbr\\b/.test(req.headers['accept-encoding'] || '')) { const b = file + '.br'; try { const q = fs.statSync(b); if (q.mtimeMs >= st.mtimeMs) { res.writeHead(200, { ...h, 'Content-Encoding': 'br', Vary: 'Accept-Encoding', 'Content-Length': q.size }); return fs.createReadStream(b).pipe(res); } } catch (e) { } }\n    const rg ="
+ },
+ {
+  "gruppe": "melden",
+  "datei": "server.js",
+  "was": "Annahme der Bildraten (/api/px3)",
+  "zeile": 271,
+  "alt": "utf-8');\n    }\n    // Tages-Duell",
+  "neu": "utf-8');\n    }\n    // 3D-Praxis: Bildrate und Grafikchip fürs Nachbessern, landet nur im Serverprotokoll\n    if (p === '/api/px3' && req.method === 'POST') { if (limited('px3:' + u.id, 40)) return json(res, 200, { ok: true }); const d = await readBody(req, 2000); console.log('PX3', u.username, ['fps', 'stufe', 'res', 'wo', 'px', 'ram', 'lade', 'gpu', 'fehler'].map(k => d[k] === undefined ? '' : k + '=' + String(d[k]).replace(/[^\\w .,:()+\\-\\/äöüÄÖÜß]/g, '').slice(0, k === 'fehler' ? 300 : 90)).filter(Boolean).join(' ')); return json(res, 200, { ok: true }); }\n    // Tages-Duell"
+ }
+]

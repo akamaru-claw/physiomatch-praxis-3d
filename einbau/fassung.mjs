@@ -1,0 +1,5 @@
+// Prüfsumme über alle 3D-Dateien. Sie steht als ?v=… an jeder Adresse, damit Browser nach einem Update nichts Altes behalten.
+import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
+export function fassung(site) { const h = crypto.createHash('sha1'); for (const f of ['praxis3d/welt.js', ...['a', 'b'].flatMap((d) => (fs.existsSync(path.join(site, 'praxis3d', d)) ? fs.readdirSync(path.join(site, 'praxis3d', d)).sort().map((x) => `praxis3d/${d}/${x}`) : []))]) h.update(f).update(fs.readFileSync(path.join(site, f))); return h.digest('hex').slice(0, 10); }
+/** Platzhalter in praxis3d.js füllen (auch ein zweites Mal möglich). melden: Bildrate und Grafikchip an /api/px3 schicken */
+export function stempeln(site, melden) { const p = path.join(site, 'praxis3d.js'), v = fassung(site), t = fs.readFileSync(p, 'utf8'), n = t.replace(/const FASSUNG = '[^']*', MELDEN = '[^']*'/, `const FASSUNG = '${v}', MELDEN = '${melden ? 'ja' : 'nein'}'`); if (n === t && !t.includes(`FASSUNG = '${v}'`)) throw new Error('praxis3d.js: Zeile mit FASSUNG nicht gefunden'); fs.writeFileSync(p, n); return v; }

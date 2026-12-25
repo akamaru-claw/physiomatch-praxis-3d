@@ -1,0 +1,6 @@
+// Web-Ordner zum Ausliefern fertig machen: node tools/packen.mjs <Ordner mit praxis3d.js> [--melden]
+//   setzt die Fassung in praxis3d.js (Adressen der 3D-Dateien ändern sich mit dem Inhalt) und legt gepackte .br daneben
+import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import { stempeln } from '../../einbau/fassung.mjs';
+const S = path.resolve(process.argv[2] || '.'); if (!fs.existsSync(path.join(S, 'praxis3d.js'))) throw new Error('In diesem Ordner liegt keine praxis3d.js: ' + S); const v = stempeln(S, process.argv.includes('--melden')); let vor = 0, nach = 0, n = 0;
+const geh = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) { geh(f); continue; } if (!/\.(js|css|html|json|svg)$/.test(e.name)) continue; const b = fs.readFileSync(f); if (b.length < 4000) continue; const c = zlib.brotliCompressSync(b, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: b.length > 1e6 ? 10 : 11, [zlib.constants.BROTLI_PARAM_SIZE_HINT]: b.length } }); if (c.length < b.length * 0.9) { fs.writeFileSync(f + '.br', c); vor += b.length; nach += c.length; n++; } } };
+geh(S); console.log('Fassung', v, '·', n, 'Dateien gepackt', (vor / 1048576).toFixed(1), '→', (nach / 1048576).toFixed(1), 'MB');
